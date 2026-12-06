@@ -138,6 +138,29 @@ section{padding:6rem 2rem;}
 .about-photo{width:100%;height:100%;object-fit:cover;object-position:center center;position:absolute;inset:0;transition:transform 0.6s ease;}
 .about-image-placeholder:hover .about-photo{transform:scale(1.03);}
 
+/* MEMORIES（集合写真の積み重ね） */
+#memories{background:var(--cream);overflow:hidden;}
+.memories-lead{font-size:0.88rem;color:var(--text-muted);line-height:2.1;max-width:560px;margin-bottom:2.2rem;}
+.photo-stack{position:relative;width:100%;aspect-ratio:16/10;perspective:1500px;perspective-origin:28% 50%;}
+.photo-stack-item{position:absolute;left:0;top:50%;width:54%;aspect-ratio:4/3;padding:0;border:0;background:var(--warm-white);cursor:pointer;display:block;
+  --lift:0px;
+  transform-origin:left center;
+  transform:translate3d(calc(var(--d) * var(--dx) * 1%),-50%,calc(var(--d) * var(--dz) * -1px + var(--lift))) rotateY(var(--rot,-24deg));
+  z-index:calc(100 - var(--d));
+  box-shadow:0 10px 36px rgba(58,46,34,0.22);
+  filter:brightness(calc(1 - var(--d) * 0.07));
+  transition:transform 0.5s cubic-bezier(0.4,0,0.2,1),filter 0.4s ease;}
+.photo-stack-item img{width:100%;height:100%;object-fit:cover;display:block;}
+.photo-stack-item::after{content:'';position:absolute;inset:6px;border:0.5px solid rgba(255,255,255,0.55);pointer-events:none;}
+.photo-stack-item:hover,.photo-stack-item:focus-visible{--lift:50px;filter:brightness(1);outline:none;}
+.photo-stack-caption{margin-top:1.6rem;text-align:left;min-height:3.4rem;}
+.photo-stack-caption .psc-date{font-family:'Lato',sans-serif;font-size:0.6rem;letter-spacing:0.32em;color:var(--brown-light);display:block;margin-bottom:0.5rem;}
+.photo-stack-caption .psc-title{font-family:'Cormorant Garamond','Noto Serif JP',serif;font-size:1.15rem;color:var(--brown-dark);letter-spacing:0.04em;}
+.photo-stack-hint{font-family:'Lato',sans-serif;font-size:0.55rem;letter-spacing:0.28em;color:var(--text-muted);margin-top:0.8rem;display:block;}
+@media(max-width:640px){
+  .photo-stack{aspect-ratio:4/3;}
+  .photo-stack-item{width:72%;}
+}
 /* MEMBERS */
 #members{background:var(--cream);}
 .members-desc{font-size:0.88rem;color:var(--text-muted);line-height:2.1;max-width:560px;margin-bottom:2.5rem;}
@@ -450,6 +473,28 @@ nav.scrolled{background:rgba(250,248,244,0.97);box-shadow:0 2px 20px rgba(92,69,
   </div>
 </section>
 
+<!-- MEMORIES：集合写真の軌跡
+     新しい集合写真を追加するときは、下の <figure> を「一番下」に1つ足すだけ（古い順に並べる）。
+     最新の写真が一番手前に表示され、過去の写真は奥に重なって残ります。 -->
+<section id="memories" class="fade-in">
+  <div class="section-inner">
+    <span class="section-label">Memories</span>
+    <h2 class="section-title">積み重なる、<br><em>みんなの笑顔。</em></h2>
+    <div class="thin-divider"></div>
+    <p class="memories-lead">演奏会のたびに、集合写真がひとつずつ増えていきます。いちばん手前が最新の一枚。写真にカーソルを合わせたり、タップしたりして、これまでの歩みを振り返ってみてください。</p>
+    <div class="photo-stack" id="photo-stack">
+      <button type="button" class="photo-stack-item" data-src="group_2025_1115.jpg" data-date="2025.11.15" data-title="第一回チャリティーコンサート"><img src="group_2025_1115.jpg" alt="第一回チャリティーコンサートの集合写真" loading="lazy"></button>
+      <button type="button" class="photo-stack-item" data-src="group_2026_0405.jpg" data-date="2026.4.5" data-title="チャリティコンサート"><img src="group_2026_0405.jpg" alt="2026年4月5日コンサートの集合写真" loading="lazy"></button>
+      <button type="button" class="photo-stack-item" data-src="group_2026_1205.jpg" data-date="2026.12.5" data-title="クリスマスコンサート"><img src="group_2026_1205.jpg" alt="2026年12月5日クリスマスコンサートの集合写真" loading="lazy"></button>
+    </div>
+    <div class="photo-stack-caption" aria-live="polite">
+      <span class="psc-date" id="psc-date"></span>
+      <span class="psc-title" id="psc-title"></span>
+    </div>
+    <span class="photo-stack-hint">HOVER / TAP TO VIEW</span>
+  </div>
+</section>
+
 <!-- MEMBERS -->
 <section id="members" class="fade-in">
   <div class="section-inner">
@@ -740,6 +785,37 @@ window.addEventListener('load', function(){
     }
   }, 1800);
 });
+
+/* 集合写真スタック：古い順に並べた要素を、新しいものが手前になるよう配置 */
+(function(){
+  var stack=document.getElementById('photo-stack');
+  if(!stack) return;
+  var items=[].slice.call(stack.querySelectorAll('.photo-stack-item'));
+  var n=items.length, dateEl=document.getElementById('psc-date'), titleEl=document.getElementById('psc-title');
+  function layout(){
+    var mobile=window.innerWidth<=640;
+    var elemW=mobile?72:54, span=mobile?24:44;
+    var dx=n>1?Math.min(30,span/elemW*100/(n-1)):0;
+    var dz=n>1?Math.min(170,520/(n-1)):0;
+    items.forEach(function(el,i){
+      el.style.setProperty('--d',n-1-i);
+      el.style.setProperty('--dx',dx);
+      el.style.setProperty('--dz',dz);
+      el.style.setProperty('--rot',(mobile?-16:-24)+'deg');
+    });
+  }
+  function show(el){ dateEl.textContent=el.dataset.date; titleEl.textContent=el.dataset.title; }
+  var newest=items[n-1];
+  show(newest);
+  items.forEach(function(el){
+    el.addEventListener('mouseenter',function(){show(el);});
+    el.addEventListener('focus',function(){show(el);});
+    el.addEventListener('click',function(){show(el);openModal(el.dataset.src);});
+  });
+  stack.addEventListener('mouseleave',function(){show(newest);});
+  window.addEventListener('resize',layout);
+  layout();
+})();
 
 function openModal(imgSrc){
   document.getElementById('modal-img').src = imgSrc;
