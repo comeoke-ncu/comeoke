@@ -178,6 +178,9 @@ section{padding:6rem 2rem;}
 .poster-badge.archive{background:rgba(92,69,48,0.55);color:var(--warm-white);}
 .poster-card-title{font-family:'Cormorant Garamond',serif;font-size:0.9rem;font-weight:400;color:var(--brown-dark);margin-bottom:0.18rem;}
 .poster-card-date{font-family:'Lato',sans-serif;font-size:0.58rem;letter-spacing:0.08em;color:var(--text-muted);}
+.poster-empty{font-family:'Noto Serif JP',serif;font-size:0.82rem;color:var(--text-muted);line-height:1.9;margin:0 0 1rem;}
+.video-note{font-family:'Noto Serif JP',serif;font-size:0.78rem;line-height:1.9;color:var(--text-muted);text-align:center;margin:0 0 1.2rem;}
+.video-note strong{font-weight:400;color:var(--brown);letter-spacing:0.08em;}
 .concert-insta-banner{margin-top:3.5rem;padding:1.8rem 2.2rem;background:var(--cream);border:0.5px solid var(--beige);display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;}
 .concert-insta-banner p{font-family:'Noto Serif JP',serif;font-size:0.82rem;color:var(--text-muted);line-height:1.9;}
 .concert-insta-banner a{display:inline-flex;align-items:center;gap:0.6rem;font-family:'Lato',sans-serif;font-size:0.63rem;letter-spacing:0.2em;text-transform:uppercase;padding:0.75rem 1.8rem;background:var(--brown-dark);color:var(--warm-white);text-decoration:none;white-space:nowrap;transition:background var(--transition),transform 0.2s;}
@@ -480,17 +483,23 @@ nav.scrolled{background:rgba(250,248,244,0.97);box-shadow:0 2px 20px rgba(92,69,
   <div class="photo-strip-wrap">
     <div class="photo-strip-track" id="strip-track">
       <div class="photo-strip-item" onclick="openModal('poster_2026_1205.jpg')"><img src="poster_2026_1205.jpg" alt="クリスマスコンサート 2026"></div>
+      <div class="photo-strip-item" onclick="openModal('poster_2026_1121.jpg')"><img src="poster_2026_1121.jpg" alt="南生協病院 ルミナリエ 2026"></div>
+      <div class="photo-strip-item" onclick="openModal('poster_2026_1115.jpg')"><img src="poster_2026_1115.jpg" alt="名古屋徳洲会総合病院 2026"></div>
       <div class="photo-strip-item" onclick="openModal('poster_2026_0821b.jpg')"><img src="poster_2026_0821b.jpg" alt="協立総合病院 2026"></div>
       <div class="photo-strip-item" onclick="openModal('poster_2026_0821a.jpg')"><img src="poster_2026_0821a.jpg" alt="南生協病院 2026"></div>
       <div class="photo-strip-item" onclick="openModal('poster_2026_0814.jpg')"><img src="poster_2026_0814.jpg" alt="西部医療センター 2026"></div>
+      <div class="photo-strip-item" onclick="openModal('poster_2026_0813.jpg')"><img src="poster_2026_0813.jpg" alt="刈谷豊田総合病院 2026"></div>
       <div class="photo-strip-item" onclick="openModal('poster_2026_0405.jpg')"><img src="poster_2026_0405.jpg" alt="名市大病院 2026"></div>
       <div class="photo-strip-item" onclick="openModal('poster_2026_0403.jpg')"><img src="poster_2026_0403.jpg" alt="みらい光生病院 2026"></div>
       <div class="photo-strip-item" onclick="openModal('poster_2025_1115.jpg')"><img src="poster_2025_1115.jpg" alt="名市大病院 2025"></div>
       <!-- ループ用に同じものを繰り返す -->
       <div class="photo-strip-item" onclick="openModal('poster_2026_1205.jpg')"><img src="poster_2026_1205.jpg" alt="クリスマスコンサート 2026"></div>
+      <div class="photo-strip-item" onclick="openModal('poster_2026_1121.jpg')"><img src="poster_2026_1121.jpg" alt="南生協病院 ルミナリエ 2026"></div>
+      <div class="photo-strip-item" onclick="openModal('poster_2026_1115.jpg')"><img src="poster_2026_1115.jpg" alt="名古屋徳洲会総合病院 2026"></div>
       <div class="photo-strip-item" onclick="openModal('poster_2026_0821b.jpg')"><img src="poster_2026_0821b.jpg" alt="協立総合病院 2026"></div>
       <div class="photo-strip-item" onclick="openModal('poster_2026_0821a.jpg')"><img src="poster_2026_0821a.jpg" alt="南生協病院 2026"></div>
       <div class="photo-strip-item" onclick="openModal('poster_2026_0814.jpg')"><img src="poster_2026_0814.jpg" alt="西部医療センター 2026"></div>
+      <div class="photo-strip-item" onclick="openModal('poster_2026_0813.jpg')"><img src="poster_2026_0813.jpg" alt="刈谷豊田総合病院 2026"></div>
       <div class="photo-strip-item" onclick="openModal('poster_2026_0405.jpg')"><img src="poster_2026_0405.jpg" alt="名市大病院 2026"></div>
       <div class="photo-strip-item" onclick="openModal('poster_2026_0403.jpg')"><img src="poster_2026_0403.jpg" alt="みらい光生病院 2026"></div>
       <div class="photo-strip-item" onclick="openModal('poster_2025_1115.jpg')"><img src="poster_2025_1115.jpg" alt="名市大病院 2025"></div>
@@ -504,20 +513,47 @@ nav.scrolled{background:rgba(250,248,244,0.97);box-shadow:0 2px 20px rgba(92,69,
 
     <!-- Upcoming -->
     <span class="poster-section-label">Upcoming</span>
+    <p class="poster-empty">現在、公開中の演奏予定はありません。決まり次第こちらでお知らせします。</p>
+    <!-- 新しい演奏会が決まったら、下のカードを .poster-grid ごと追加し、poster-badge を upcoming にして、この .poster-empty を削除してください
+    <div class="poster-grid">
+      <div class="poster-card" onclick="openModal('poster_YYYY_MMDD.jpg')">
+        <div class="poster-thumb">
+          <span class="poster-badge upcoming">Upcoming</span>
+          <img src="poster_YYYY_MMDD.jpg" alt="">
+        </div>
+        <p class="poster-card-title">タイトル</p>
+        <p class="poster-card-date">YYYY年M月D日（曜）会場</p>
+      </div>
+    </div>
+    -->
+
+    <!-- Archive（新しい順） -->
+    <span class="poster-section-label mt">Archive</span>
     <div class="poster-grid">
       <div class="poster-card" onclick="openModal('poster_2026_1205.jpg')">
         <div class="poster-thumb">
-          <span class="poster-badge upcoming">Upcoming</span>
+          <span class="poster-badge archive">Archive</span>
           <img src="poster_2026_1205.jpg" alt="2026年12月5日クリスマスコンサート">
         </div>
         <p class="poster-card-title">クリスマスコンサート</p>
         <p class="poster-card-date">2026年12月5日（土）名市大病院大ホール</p>
       </div>
-    </div>
-
-    <!-- Archive -->
-    <span class="poster-section-label mt">Archive</span>
-    <div class="poster-grid">
+      <div class="poster-card" onclick="openModal('poster_2026_1121.jpg')">
+        <div class="poster-thumb">
+          <span class="poster-badge archive">Archive</span>
+          <img src="poster_2026_1121.jpg" alt="2026年11月21日ルミナリエコンサート">
+        </div>
+        <p class="poster-card-title">ルミナリエ コンサート</p>
+        <p class="poster-card-date">2026年11月21日（土）南生協病院</p>
+      </div>
+      <div class="poster-card" onclick="openModal('poster_2026_1115.jpg')">
+        <div class="poster-thumb">
+          <span class="poster-badge archive">Archive</span>
+          <img src="poster_2026_1115.jpg" alt="2026年11月15日ふれあい健康フェスティバル ミニコンサート">
+        </div>
+        <p class="poster-card-title">ふれあい健康フェスティバル ミニコンサート</p>
+        <p class="poster-card-date">2026年11月15日（日）名古屋徳洲会総合病院・高蔵寺中学校</p>
+      </div>
       <div class="poster-card" onclick="openModal('poster_2026_0821b.jpg')">
         <div class="poster-thumb">
           <span class="poster-badge archive">Archive</span>
@@ -541,6 +577,14 @@ nav.scrolled{background:rgba(250,248,244,0.97);box-shadow:0 2px 20px rgba(92,69,
         </div>
         <p class="poster-card-title">チャリティーコンサート</p>
         <p class="poster-card-date">2026年8月14日（金）西部医療センター</p>
+      </div>
+      <div class="poster-card" onclick="openModal('poster_2026_0813.jpg')">
+        <div class="poster-thumb">
+          <span class="poster-badge archive">Archive</span>
+          <img src="poster_2026_0813.jpg" alt="2026年8月13日コンサート">
+        </div>
+        <p class="poster-card-title">コンサート</p>
+        <p class="poster-card-date">2026年8月13日（木）刈谷豊田総合病院 緩和ケア病棟</p>
       </div>
       <div class="poster-card" onclick="openModal('poster_2026_0405.jpg')">
         <div class="poster-thumb">
@@ -621,9 +665,11 @@ nav.scrolled{background:rgba(250,248,244,0.97);box-shadow:0 2px 20px rgba(92,69,
     <span class="section-label">Movie</span>
     <h2 class="section-title">演奏<em>動画</em></h2>
     <div class="thin-divider"></div>
+    <p class="video-note"><strong>最新の演奏会の様子です。</strong><br>
+      <a href="https://www.youtube.com/watch?v=QWkRONpNsU0&t=1800s" target="_blank" rel="noopener" style="color:var(--brown);text-decoration:underline;">YouTubeで全編を見る</a></p>
     <div style="position:relative;width:100%;padding-bottom:56.25%;border:0.5px solid var(--beige);">
       <iframe
-        src="https://www.youtube.com/embed/f97-mZSZ_Mc"
+        src="https://www.youtube.com/embed/QWkRONpNsU0?start=1800"
         title="コメオケ演奏動画"
         frameborder="0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
